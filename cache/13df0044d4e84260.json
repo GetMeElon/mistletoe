@@ -1,0 +1,22 @@
+{
+ "introduce": null,
+ "anchor": null,
+ "clue": null,
+ "why": "Nobody today. The only thing you share with anyone here is The Midnight Tide, and three other people in the pool listen to them too, so it is not enough of a reason.",
+ "why_other": null,
+ "first_message": null,
+ "passed_over": [
+  {
+   "name": "Ines",
+   "reason": "Only overlap is The Midnight Tide, which three others in the pool also share."
+  },
+  {
+   "name": "Jonas",
+   "reason": "Same Glasshouse habit, but The Midnight Tide is shared by three others, so it is a hobby, not a reason."
+  },
+  {
+   "name": "Maya",
+   "reason": "Glasshouse on repeat too, but nothing that belongs to just the two of you."
+  }
+ ]
+}

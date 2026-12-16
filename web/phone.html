@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mistletoe, your phone</title>
+<style>
+:root{color-scheme:light;--ink:#4B0A26;--g:#0A7A52}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#FFE6EB;color:var(--ink);font:500 17px/1.4 ui-rounded,system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--ink);color:#fff;padding:14px 18px;font-weight:800;font-size:22px}header small{display:block;font:500 14px system-ui;color:#FFD0DA}
+#chat{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 14px}
+.b{align-self:flex-start;max-width:90%;background:#fff;padding:11px 15px;border-radius:20px 20px 20px 5px;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:#D3F3E2;border-radius:20px 20px 5px 20px}
+.clue{align-self:stretch;max-width:none;background:var(--ink);color:#fff;font-size:28px;font-weight:750;line-height:1.15;padding:24px 20px}
+.alert{align-self:stretch;max-width:none;background:#C40F37;color:#fff;font-weight:750}.ok{background:var(--g);color:#fff;font-weight:750}
+.b span{display:block}.b .w{font-size:14px;font-weight:750;color:var(--g)}
+#acts{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 14px 22px;background:#FFE6EB}#acts:empty{display:none}
+button{flex:1;font:750 19px system-ui;padding:17px;border-radius:99px;border:2px solid var(--g);background:var(--g);color:#fff}button.alt{background:#fff;color:var(--ink);border-color:var(--ink)}
+footer{font-size:13px;padding:0 18px 14px;text-align:center}
+</style></head><body>
+<header>Soul<small id="sub">connecting...</small></header><main id="chat" aria-live="polite"></main><div id="acts"></div>
+<footer>Mistletoe demo. Made up people, mock bookings.</footer>
+<script>
+const room = location.pathname.split("/").pop(), api = "/api/room?c=" + room, $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let h = null, g = {joined: true}, last = "";
+const push = () => fetch(api + "&side=guest", {method: "POST", body: JSON.stringify(g)}).catch(() => {});
+function act(k, v) { g[k] = v; push(); draw(); }
+const b = (t, c = "") => `<div class="b ${c}">${t}</div>`;
+const lines = p => `<b>${esc(p.day)}</b>` + (p.lines || []).map(l => `<span>${esc(l)}</span>`).join("") + `<b>&pound;${esc(p.total)} each</b>`;
+const btn = (t, k, v, c = "") => `<button class="${c}" onclick="act('${k}',${v})">${t}</button>`;
+function draw() {
+  let m = "", a = "", s = h && h.rev ? "you are " + h.you : "you are the other person";
+  if (!h || !h.clue) { m = b("You are in. Waiting for the laptop to find an introduction."); }
+  else {
+    m = b("I have one introduction for you today. I will not say who yet.") + b(esc(h.clue), "clue");
+    if (g.b === true) m += b("I'm in", "me");
+    if (g.b === false) m += b("Not today", "me") + b("Done. Nothing about you was shown to them, and they were never told your name.");
+    else if (h.over) m += b("That one has closed. Nothing about you was shown, and no name was shared.");
+    else if (g.b !== true) a = btn("I'm in", "b", true) + btn("Not today", "b", false, "alt");
+    else if (!h.rev) m += b("Waiting. They have the same clue and nothing else.");
+    if (h.rev) {
+      m += b(`<b>Meet ${esc(h.them)}.</b> ${esc(h.why)}`);
+      if (h.msg) m += b(`<span class="w">${esc(h.them)}</span>${esc(h.msg)}`);
+      if (h.plan) {
+        m += b(`<span class="w">Our agents have a plan</span>${lines(h.plan)}`);
+        if (h.stage === 1) { if (g.bookB) m += b("Book it", "me") + b(`Waiting for ${esc(h.them)}. Nothing is booked.`); else a = btn("Book it", "bookB", true); }
+        if (h.stage >= 2) m += b("Booked. Your calendar is updated.", "ok");
+        if (h.stage >= 3 && h.change) {
+          m += b(esc(h.change.event), "alert") + b(`<span class="w">The new plan</span>${lines(h.change)}`);
+          if (h.stage === 3) { if (g.okB) m += b("Fine by me", "me") + b(`Waiting for ${esc(h.them)}. The old table stays booked.`); else a = btn("Fine by me", "okB", true); }
+          if (h.stage === 4) m += b("Rebooked. Old table released, calendar updated.", "ok");
+        }
+      }
+    }
+  }
+  if (m + a === last) return;
+  last = m + a; $("chat").innerHTML = m; $("acts").innerHTML = a; $("sub").textContent = s; scrollTo({top: 1e6, behavior: "smooth"});
+}
+async function poll() {
+  if (!document.hidden) try {
+    const r = await (await fetch(api)).json();
+    if (r.host && (!h || r.host.run !== h.run)) { g = {joined: true, run: r.host.run}; push(); }
+    h = r.host; draw();
+  } catch (e) { $("sub").textContent = "reconnecting..."; }
+  setTimeout(poll, 1200);
+}
+push(); draw(); poll();
+</script></body></html>

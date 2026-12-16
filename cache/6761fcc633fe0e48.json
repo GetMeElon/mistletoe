@@ -1,0 +1,22 @@
+{
+ "introduce": null,
+ "anchor": null,
+ "clue": null,
+ "why": "Nobody today. The only thing you share with anyone is The Midnight Tide, and three other people in the pool listen to them too, so it is a hobby rather than a reason.",
+ "why_other": null,
+ "first_message": null,
+ "passed_over": [
+  {
+   "name": "Jonas",
+   "reason": "Only link is The Midnight Tide on Spotify, which three others in the pool also share."
+  },
+  {
+   "name": "Maya",
+   "reason": "Only link is The Midnight Tide on Spotify, which three others in the pool also share."
+  },
+  {
+   "name": "Ravi",
+   "reason": "Only link is The Midnight Tide on Spotify, which three others in the pool also share."
+  }
+ ]
+}

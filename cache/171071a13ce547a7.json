@@ -1,0 +1,18 @@
+{
+ "introduce": "Chloe",
+ "anchor": "worst week then best week, weeks 7 and 8",
+ "clue": "Twelve weeks, and someone's ups and downs matched yours almost exactly.",
+ "why": "Chloe, an options trader, has a weekly trading chart over twelve weeks that is almost exactly the shape of yours, and nobody else in the pool shares it. You both had your worst week in week seven and bounced to your best in week eight, right after.",
+ "why_other": "Ravi, a PhD student, has a weekly trading chart over twelve weeks that is almost exactly the shape of yours, and nobody else in the pool shares it. You both had your worst week in week seven and bounced to your best in week eight, right after.",
+ "first_message": "Our week seven and week eight look like the same chart. What happened in week seven for you, and how did you turn it round by week eight?",
+ "passed_over": [
+  {
+   "name": "Ines",
+   "reason": "You both play The Midnight Tide, but three others do too, so it is a hobby, not a reason."
+  },
+  {
+   "name": "Jonas",
+   "reason": "Same Glasshouse track, but three other people in the pool also share The Midnight Tide."
+  }
+ ]
+}

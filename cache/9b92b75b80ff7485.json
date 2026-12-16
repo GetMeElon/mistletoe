@@ -1,0 +1,18 @@
+{
+ "introduce": "Leila",
+ "anchor": "Beginner bouldering, never been to a wall",
+ "clue": "Two people who have studied the wall but never touched it.",
+ "why": "You have 11 beginner bouldering videos saved and no climbing gym in your calendar yet, and Leila has 9 saved and has never been to a wall. Nobody else in the pool shares this, and you are both stuck at the same step, so you could take your first climb together.",
+ "why_other": "Jonas has 11 beginner bouldering videos saved, including one on seven mistakes to avoid on a first V0, but no climbing gym in the calendar yet. You have 9 saved and have never been to a wall, so you are both one session away from starting.",
+ "first_message": "Between us we have saved twenty beginner bouldering videos and climbed zero walls. Shall we fix that with one V0 session before Christmas?",
+ "passed_over": [
+  {
+   "name": "Theo",
+   "reason": "Sourdough and The Midnight Tide are both shared with other people in the pool, so neither is a reason on its own."
+  },
+  {
+   "name": "Chloe",
+   "reason": "Sourdough is the only link, and one other person in the pool shares it too."
+  }
+ ]
+}

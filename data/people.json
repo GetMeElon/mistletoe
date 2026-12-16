@@ -1,0 +1,113 @@
+[
+  {
+    "name": "Maya",
+    "bio": "Product designer, Peckham",
+    "share": {"spotify": true, "youtube": true, "kindle": true, "trading": false},
+    "spotify": [
+      {"topic": "band:paper-lanterns-club", "label": "Paper Lanterns Club", "title": "Canal Song (B side) by Paper Lanterns Club", "detail": "187 plays this year, her most replayed track"},
+      {"topic": "band:the-midnight-tide", "label": "The Midnight Tide", "title": "Glasshouse by The Midnight Tide", "detail": "41 plays"}
+    ],
+    "youtube": [
+      {"topic": "theme:film-photography", "label": "Film photography", "title": "Loading a 35mm camera for the first time", "detail": "saved"}
+    ],
+    "kindle": [
+      {"topic": "quote:pride-and-prejudice-opening", "label": "Pride and Prejudice, opening line", "title": "It is a truth universally acknowledged...", "detail": "highlighted"}
+    ],
+    "trading": {"weekly_pnl": []}
+  },
+  {
+    "name": "Theo",
+    "bio": "Sound engineer, Brixton",
+    "share": {"spotify": true, "youtube": true, "kindle": false, "trading": true},
+    "spotify": [
+      {"topic": "band:the-midnight-tide", "label": "The Midnight Tide", "title": "Low Winter Sun by The Midnight Tide", "detail": "63 plays"}
+    ],
+    "youtube": [
+      {"topic": "band:paper-lanterns-club", "label": "Paper Lanterns Club", "title": "Paper Lanterns Club live upstairs at a pub in Peckham", "detail": "saved clip, 12 people in the room, 340 views"},
+      {"topic": "theme:sourdough", "label": "Sourdough baking", "title": "Why your starter is not rising", "detail": "saved"}
+    ],
+    "kindle": [],
+    "trading": {"weekly_pnl": [5, 9, -12, -4, 22, -15, 10, -8, 30, -21, 3, -6]}
+  },
+  {
+    "name": "Jonas",
+    "bio": "Data analyst, Hackney",
+    "share": {"spotify": true, "youtube": true, "kindle": true, "trading": false},
+    "spotify": [
+      {"topic": "band:the-midnight-tide", "label": "The Midnight Tide", "title": "Glasshouse by The Midnight Tide", "detail": "29 plays"}
+    ],
+    "youtube": [
+      {"topic": "theme:bouldering-beginner", "label": "Beginner bouldering", "title": "Your first V0: seven beginner bouldering mistakes", "detail": "11 beginner bouldering videos saved, no climbing gym in his calendar yet"},
+      {"topic": "theme:sourdough", "label": "Sourdough baking", "title": "Sourdough in a cold flat", "detail": "saved"}
+    ],
+    "kindle": [
+      {"topic": "quote:meditations-morning", "label": "Meditations, on getting up", "title": "At dawn, when you have trouble getting out of bed...", "detail": "highlighted"}
+    ],
+    "trading": {"weekly_pnl": []}
+  },
+  {
+    "name": "Leila",
+    "bio": "Junior doctor, Bethnal Green",
+    "share": {"spotify": false, "youtube": true, "kindle": true, "trading": false},
+    "spotify": [],
+    "youtube": [
+      {"topic": "theme:bouldering-beginner", "label": "Beginner bouldering", "title": "What to expect at your first bouldering session", "detail": "9 beginner bouldering videos saved, has never been to a wall"}
+    ],
+    "kindle": [
+      {"topic": "quote:pride-and-prejudice-opening", "label": "Pride and Prejudice, opening line", "title": "It is a truth universally acknowledged...", "detail": "highlighted"}
+    ],
+    "trading": {"weekly_pnl": []}
+  },
+  {
+    "name": "Ines",
+    "bio": "Primary school teacher, Walthamstow",
+    "share": {"spotify": true, "youtube": false, "kindle": true, "trading": false},
+    "spotify": [
+      {"topic": "band:the-midnight-tide", "label": "The Midnight Tide", "title": "Low Winter Sun by The Midnight Tide", "detail": "18 plays"}
+    ],
+    "youtube": [],
+    "kindle": [
+      {"topic": "quote:middlemarch-unhistoric-acts", "label": "Middlemarch, last sentence", "title": "...the growing good of the world is partly dependent on unhistoric acts", "detail": "highlighted, her note: this is my gran"},
+      {"topic": "quote:pride-and-prejudice-opening", "label": "Pride and Prejudice, opening line", "title": "It is a truth universally acknowledged...", "detail": "highlighted"}
+    ],
+    "trading": {"weekly_pnl": []}
+  },
+  {
+    "name": "Sam",
+    "bio": "Civil engineer, Deptford",
+    "share": {"spotify": false, "youtube": true, "kindle": true, "trading": false},
+    "spotify": [],
+    "youtube": [
+      {"topic": "theme:canal-boats", "label": "Narrowboat living", "title": "A winter on the Regent's Canal", "detail": "saved"}
+    ],
+    "kindle": [
+      {"topic": "quote:middlemarch-unhistoric-acts", "label": "Middlemarch, last sentence", "title": "...the growing good of the world is partly dependent on unhistoric acts", "detail": "highlighted, his note: comforting or bleak?"},
+      {"topic": "quote:pride-and-prejudice-opening", "label": "Pride and Prejudice, opening line", "title": "It is a truth universally acknowledged...", "detail": "highlighted"}
+    ],
+    "trading": {"weekly_pnl": [-10, 4, 6, -8, 2, 15, 1, -20, 12, 5, -7, 9]}
+  },
+  {
+    "name": "Ravi",
+    "bio": "PhD student, South Kensington",
+    "share": {"spotify": true, "youtube": false, "kindle": false, "trading": true},
+    "spotify": [
+      {"topic": "band:the-midnight-tide", "label": "The Midnight Tide", "title": "Glasshouse by The Midnight Tide", "detail": "52 plays"}
+    ],
+    "youtube": [],
+    "kindle": [],
+    "trading": {"weekly_pnl": [12, -5, 8, 20, -30, 14, -62, 41, 9, -3, 17, 25]}
+  },
+  {
+    "name": "Chloe",
+    "bio": "Options trader, Canary Wharf",
+    "share": {"spotify": false, "youtube": true, "kindle": true, "trading": true},
+    "spotify": [],
+    "youtube": [
+      {"topic": "theme:sourdough", "label": "Sourdough baking", "title": "Scoring patterns for a Christmas loaf", "detail": "saved"}
+    ],
+    "kindle": [
+      {"topic": "quote:pride-and-prejudice-opening", "label": "Pride and Prejudice, opening line", "title": "It is a truth universally acknowledged...", "detail": "highlighted"}
+    ],
+    "trading": {"weekly_pnl": [1100, -900, 800, 2600, -2900, 600, -6000, 3900, 1500, -200, 900, 2300]}
+  }
+]

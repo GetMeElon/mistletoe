@@ -1,0 +1,18 @@
+{
+ "introduce": "Sam",
+ "anchor": "Middlemarch, last sentence",
+ "clue": "You both marked the same final sentence of one long novel.",
+ "why": "Sam highlighted the same last sentence of Middlemarch as you, the line about unhistoric acts, and nobody else in the pool did. You wrote that it is your gran, while Sam asked whether it is comforting or bleak, so you might be the one to answer.",
+ "why_other": "Ines highlighted the same last line of Middlemarch you did, and no one else in the pool marked it. Where you wrote comforting or bleak, she wrote that it is her gran, so she may have the answer you were looking for.",
+ "first_message": "You asked if the end of Middlemarch is comforting or bleak. I wrote that it's my gran. Coffee, and I'll tell you why I'm sure it's comforting?",
+ "passed_over": [
+  {
+   "name": "Maya",
+   "reason": "Pride and Prejudice and The Midnight Tide are both shared by three others, so neither is a reason on its own."
+  },
+  {
+   "name": "Chloe",
+   "reason": "Only the Pride and Prejudice opening line in common, which three others also highlighted."
+  }
+ ]
+}

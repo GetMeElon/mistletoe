@@ -1,0 +1,22 @@
+{
+ "introduce": null,
+ "anchor": null,
+ "clue": null,
+ "why": "Nobody today, Maya. The only thing you share with Chloe, Ines and Leila is the opening line of Pride and Prejudice, and several other people highlighted it too, so it is not a reason to introduce you.",
+ "why_other": null,
+ "first_message": null,
+ "passed_over": [
+  {
+   "name": "Chloe",
+   "reason": "The only overlap is a Kindle highlight of the Pride and Prejudice opening line, which three others share too."
+  },
+  {
+   "name": "Ines",
+   "reason": "Same widely shared Pride and Prejudice highlight and nothing that only she and Maya have in common."
+  },
+  {
+   "name": "Leila",
+   "reason": "Only the popular Pride and Prejudice opening line, which is a common taste rather than a reason to meet."
+  }
+ ]
+}

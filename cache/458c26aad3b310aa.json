@@ -1,0 +1,18 @@
+{
+ "introduce": "Maya",
+ "anchor": "Paper Lanterns Club, Canal Song B side",
+ "clue": "One saved the tiny gig, one wore out the B side.",
+ "why": "You saved a clip of Paper Lanterns Club playing upstairs at a pub to twelve people, and Maya has played their B side Canal Song 187 times this year, more than any other track. Nobody else in the pool knows this band, and you know them from the room while she knows them from the record.",
+ "why_other": "Your most replayed track this year is Canal Song by Paper Lanterns Club, and Theo saved a clip of them playing upstairs at a pub to a room of twelve people. Nobody else in the pool has found this band, and he has seen the live set while you have worn out the B side.",
+ "first_message": "Did they play Canal Song that night upstairs in Peckham? I only saved the clip, and I hear you've played it 187 times.",
+ "passed_over": [
+  {
+   "name": "Jonas",
+   "reason": "Sourdough and The Midnight Tide are both shared with others in the pool, so there is nothing that belongs to just the two of you."
+  },
+  {
+   "name": "Chloe",
+   "reason": "Sourdough is the only overlap and someone else shares it too."
+  }
+ ]
+}

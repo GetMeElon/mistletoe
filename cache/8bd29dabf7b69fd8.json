@@ -1,0 +1,18 @@
+{
+ "introduce": "Ravi",
+ "anchor": "worst week 7, best week 8",
+ "clue": "Someone's worst week and best week landed exactly where yours did.",
+ "why": "Over twelve weeks, Ravi's weekly trading chart has almost exactly the same shape as yours, and nobody else in the pool comes close. You both had your worst week in week 7 and went straight into your best week in week 8.",
+ "why_other": "Chloe trades options, and over twelve weeks her weekly trading chart follows yours almost exactly. No one else in the pool matches it, and you both went from your worst week in week 7 straight to your best in week 8.",
+ "first_message": "Week 7, then week 8. What did you change in between? I know what I changed, and I'm curious whether yours was the same thing.",
+ "passed_over": [
+  {
+   "name": "Jonas",
+   "reason": "Sourdough is a nice overlap, but someone else in the pool shares it too, so it's a hobby, not a reason."
+  },
+  {
+   "name": "Theo",
+   "reason": "Sourdough again, and someone else in the pool shares it as well, so there's nothing that belongs only to the two of them."
+  }
+ ]
+}

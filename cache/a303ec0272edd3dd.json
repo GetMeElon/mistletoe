@@ -1,0 +1,22 @@
+{
+ "introduce": null,
+ "anchor": null,
+ "clue": null,
+ "why": "Nobody today. Everything Chloe shares with this pool is also shared by other people, so none of it is a real reason to introduce her.",
+ "why_other": null,
+ "first_message": null,
+ "passed_over": [
+  {
+   "name": "Jonas",
+   "reason": "Sourdough is a shared interest, but someone else in the pool shares it too, so it is not a reason for these two."
+  },
+  {
+   "name": "Theo",
+   "reason": "Same sourdough overlap as Jonas, so it does not point to Theo in particular."
+  },
+  {
+   "name": "Ines",
+   "reason": "Three other people highlighted that same opening line, so it is a popular passage and not a real link between them."
+  }
+ ]
+}

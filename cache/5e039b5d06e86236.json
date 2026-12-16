@@ -1,0 +1,34 @@
+{
+ "verdicts": [
+  {
+   "name": "Maya",
+   "lands": false,
+   "why": "No Middlemarch highlight, no gran"
+  },
+  {
+   "name": "Theo",
+   "lands": false,
+   "why": "Shares no books at all"
+  },
+  {
+   "name": "Jonas",
+   "lands": false,
+   "why": "Highlighted Marcus Aurelius, not Middlemarch"
+  },
+  {
+   "name": "Leila",
+   "lands": false,
+   "why": "Only Austen highlight, no Middlemarch"
+  },
+  {
+   "name": "Ravi",
+   "lands": false,
+   "why": "Shares only one song"
+  },
+  {
+   "name": "Chloe",
+   "lands": false,
+   "why": "Austen only, no Middlemarch or gran"
+  }
+ ]
+}

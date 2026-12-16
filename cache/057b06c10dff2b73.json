@@ -1,0 +1,34 @@
+{
+ "verdicts": [
+  {
+   "name": "Jonas",
+   "lands": false,
+   "why": "No Peckham gig, no 187 plays"
+  },
+  {
+   "name": "Leila",
+   "lands": false,
+   "why": "No gig clip or song plays"
+  },
+  {
+   "name": "Ines",
+   "lands": false,
+   "why": "Low Winter Sun 18 plays, not 187"
+  },
+  {
+   "name": "Sam",
+   "lands": false,
+   "why": "Canal video, not Canal Song gig"
+  },
+  {
+   "name": "Ravi",
+   "lands": false,
+   "why": "Glasshouse 52 plays, no Peckham gig"
+  },
+  {
+   "name": "Chloe",
+   "lands": false,
+   "why": "No music shares at all"
+  }
+ ]
+}

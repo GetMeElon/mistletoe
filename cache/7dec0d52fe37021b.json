@@ -1,0 +1,18 @@
+{
+ "introduce": "Ines",
+ "anchor": "Middlemarch last sentence, different notes",
+ "clue": "You both underlined the same ending, then disagreed about it.",
+ "why": "Ines highlighted the same last sentence of Middlemarch as you, and nobody else in the pool did. You asked whether it was comforting or bleak, while she wrote that it is her gran, which may be the answer you were after.",
+ "why_other": "Sam highlighted the same last sentence of Middlemarch as you, and nobody else in the pool did. Where you wrote that it is your gran, Sam asked whether it was comforting or bleak, so you might be the person to settle it.",
+ "first_message": "You read that Middlemarch ending as your gran. I still can't decide if it's comforting or bleak. What was she like?",
+ "passed_over": [
+  {
+   "name": "Chloe",
+   "reason": "Only the Pride and Prejudice opening line in common, and several others share it too."
+  },
+  {
+   "name": "Leila",
+   "reason": "Only the Pride and Prejudice opening line in common, which is a hobby, not a reason."
+  }
+ ]
+}

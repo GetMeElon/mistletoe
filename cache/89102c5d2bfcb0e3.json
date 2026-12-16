@@ -1,0 +1,34 @@
+{
+ "verdicts": [
+  {
+   "name": "Maya",
+   "lands": false,
+   "why": "No bouldering videos saved"
+  },
+  {
+   "name": "Theo",
+   "lands": false,
+   "why": "No bouldering videos saved"
+  },
+  {
+   "name": "Ines",
+   "lands": false,
+   "why": "No bouldering videos saved"
+  },
+  {
+   "name": "Sam",
+   "lands": false,
+   "why": "Canal video, not bouldering"
+  },
+  {
+   "name": "Ravi",
+   "lands": false,
+   "why": "Only shares a Spotify track"
+  },
+  {
+   "name": "Chloe",
+   "lands": false,
+   "why": "Baking video, not bouldering"
+  }
+ ]
+}

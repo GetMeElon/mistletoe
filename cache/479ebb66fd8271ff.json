@@ -1,0 +1,34 @@
+{
+ "verdicts": [
+  {
+   "name": "Maya",
+   "lands": false,
+   "why": "No Middlemarch question; shares Austen only"
+  },
+  {
+   "name": "Theo",
+   "lands": false,
+   "why": "No Middlemarch or Kindle shares at all"
+  },
+  {
+   "name": "Jonas",
+   "lands": false,
+   "why": "Highlighted Marcus Aurelius, not Middlemarch"
+  },
+  {
+   "name": "Leila",
+   "lands": false,
+   "why": "Only Austen highlight, never asked about Middlemarch"
+  },
+  {
+   "name": "Ravi",
+   "lands": false,
+   "why": "Only shares a Midnight Tide track"
+  },
+  {
+   "name": "Chloe",
+   "lands": false,
+   "why": "Austen highlight, no Middlemarch question"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "introduce": "Jonas",
+ "anchor": "Beginner bouldering videos, never climbed",
+ "clue": "Between you, twenty how-to videos and not one real attempt.",
+ "why": "Jonas has saved 11 beginner bouldering videos, including one on seven mistakes people make on their first V0, and there is still no climbing gym in his calendar. You have saved 9 of your own and never been to a wall, so you are both standing at the same starting line.",
+ "why_other": "Leila has saved 9 beginner bouldering videos, including one on what to expect at your first session, and has never been to a wall. You have 11 saved and no gym booked yet, so neither of you would have to be the only beginner.",
+ "first_message": "You've watched eleven bouldering videos, I've watched nine. Shall we stop studying and try a V0 this weekend? You can point out my seven mistakes.",
+ "passed_over": [
+  {
+   "name": "Chloe",
+   "reason": "Three other people also highlighted the Pride and Prejudice opening line, so it is a shared taste, not a reason to meet."
+  },
+  {
+   "name": "Ines",
+   "reason": "The same Pride and Prejudice highlight is shared with three others in the pool, which is not enough on its own."
+  }
+ ]
+}

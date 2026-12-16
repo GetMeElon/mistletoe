@@ -1,0 +1,18 @@
+{
+ "introduce": "Theo",
+ "anchor": "Paper Lanterns Club, Canal Song B side",
+ "clue": "One of you replays a B side; the other saved the room.",
+ "why": "Theo saved a clip of Paper Lanterns Club playing upstairs at a pub in Peckham, to a room of twelve people. You have played their Canal Song B side 187 times this year, and nobody else in the pool knows the band at all.",
+ "why_other": "Maya has played Paper Lanterns Club's Canal Song B side 187 times this year, more than any other track she owns. You saved the clip of them playing live upstairs at a Peckham pub, and nobody else in the pool knows them.",
+ "first_message": "You saved that clip of Paper Lanterns Club upstairs at the pub. Did they play Canal Song that night? I've had the B side on repeat all year.",
+ "passed_over": [
+  {
+   "name": "Ines",
+   "reason": "Everything you share with her, The Midnight Tide and the Austen opening line, is shared by several others too."
+  },
+  {
+   "name": "Chloe",
+   "reason": "The only thing in common is a highlighted line that three other people also highlighted."
+  }
+ ]
+}

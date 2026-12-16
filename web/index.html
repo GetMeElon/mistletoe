@@ -227,6 +227,23 @@ a.go{display:inline-block;font-weight:750;line-height:1;text-decoration:none;col
 @media (max-width:720px){.qr{flex-direction:column;align-items:flex-start}}
 @media (max-width:1050px){#stage{order:2}}
 .ev.booked small{color:#fff}.ev small{display:inline;margin:0}
+
+header.top{padding:16px 36px;gap:34px}header.top p#caption{font-size:clamp(22px,2.7vw,44px);font-weight:750;line-height:1.08;letter-spacing:-.02em;color:#fff;max-width:none;text-wrap:balance}
+.chat .b.clue small{font-size:15px;font-weight:600;letter-spacing:0}
+@media (min-width:1200px) and (min-height:600px){
+body{height:100vh;overflow:hidden;display:flex;flex-direction:column}header.top{min-height:118px}
+main{flex:1;min-height:0;width:100%;max-width:none;grid-template-columns:330px minmax(0,1fr);gap:24px;padding:16px 28px 0;align-items:start}
+aside.left{gap:12px}.pool{padding:14px 10px 10px}.pool>h2{font-size:20px;margin-bottom:2px}.pool h2 small{font-size:13px;margin-top:2px}.legend{font-size:13px;padding-top:2px}.pool #sky{height:min(290px,36vh)}
+.panel.share h2{font-size:18px;margin-bottom:6px}.src{padding:5px 0;gap:10px;border-top-width:1px}.src:last-child{border-bottom-width:1px}.src .txt b{font-size:15px}.src small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#stage{gap:12px}.steps{display:flex;gap:8px;align-items:center;min-height:52px}.steps span{flex:1}.steps>button:not(.go){font:750 17px var(--sans);padding:9px 20px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}.steps>button[aria-current=step]{background:var(--ink);color:#fff}.steps>button:not(.go):disabled{opacity:.35;border-color:var(--ink);background:none;color:var(--ink);cursor:default}
+#stage details,.duo>h2{display:none}
+.wfind{display:flex;flex-direction:column;gap:16px}.wfind .boxes .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.wfind .box{padding:14px 16px}.wfind .box b{font-size:20px}
+.wmeet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}.wmeet>.duo:only-child{grid-column:1/-1}.wmeet .grinch{width:270px;background:var(--paper);border:0;padding:20px}.wmeet .grinch .vs{display:flex;flex-direction:column;gap:6px}.wmeet .v{margin:0;background:var(--blush2);padding:7px 12px}.wmeet .v::before{display:none}
+.wmeet .phones{flex-wrap:nowrap;gap:10px}.wmeet .phone{width:370px;flex-basis:370px}.wmeet .sprig{width:84px}
+.wplan .planner{padding:18px 24px;border-radius:24px}.wplan .planner>h2{font-size:26px;margin-bottom:12px}.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.8fr);gap:28px}body[data-view=plan] aside.left,body[data-view=fix] aside.left{display:none}body[data-view=plan] main,body[data-view=fix] main{grid-template-columns:minmax(0,1fr)}.cols .cals{grid-template-columns:1fr}.wplan .diaries,.wplan .cals{margin-bottom:12px;gap:12px}.wplan .diary,.wplan .cal{padding:10px 14px}.wplan .t{max-width:88%;padding:8px 13px}.wplan td{padding:6px 10px 6px 0}.wplan table{margin-bottom:10px}.wplan .row{margin:8px 0}.wplan .total{font-size:21px}.wplan .done{margin:8px 0;padding:11px 16px}.wplan .alert{margin:0 0 16px}.wplan .priv,.wplan .pub{padding:4px 0}.wplan .ev{padding:6px 10px}.wplan .ev.private{min-height:34px}.wplan .talk{margin-bottom:0}
+}
+@media (min-width:1700px) and (min-height:900px){main{grid-template-columns:400px minmax(0,1fr)}.pool #sky{height:360px}.src{padding:9px 0}.wmeet .phone{width:430px;flex-basis:430px}.wmeet .chat .b{font-size:17px}.wmeet .chat .b.clue{font-size:28px}.wmeet .grinch{width:330px}.wplan .t,.wplan table{font-size:17px}.wfind .box{padding:22px}.wfind .box b{font-size:26px}}
+.v::before{content:"Does not fit"}.v.bad::before{content:"Would also fit"}
 </style>
 </head>
 <body>
@@ -235,22 +252,22 @@ a.go{display:inline-block;font-weight:750;line-height:1;text-decoration:none;col
     <svg viewBox="0 0 38 44" aria-hidden="true" fill="none" stroke="#FFD0DA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 2v14M19 16C15 21 11 23 9 27M19 16c4 5 8 7 10 11"/><path d="M9 27c-6 3-7 9-5 15 7-2 10-9 5-15Z" fill="#3FAE7E" stroke="#3FAE7E"/><path d="M29 27c6 3 7 9 5 15-7-2-10-9-5-15Z" fill="#3FAE7E" stroke="#3FAE7E"/><circle cx="15.5" cy="24" r="4" fill="#fff" stroke="none"/><circle cx="22.5" cy="25" r="4" fill="#fff" stroke="none"/><circle cx="19" cy="31" r="4" fill="#fff" stroke="none"/></svg>
     <h1>Mistletoe</h1>
   </div>
-  <p>Your agent meets theirs. Nothing is revealed unless both hold it, and nobody is named unless both say yes.</p>
+  <p id="caption" role="status">Mistletoe introduces two people who share something specific.</p>
 </header>
 
 <main>
 <aside class="left">
   <div class="panel pool">
-    <h2>The pool <small>Demo view, nobody sees this in the product</small></h2>
+    <h2>Everyone in the demo <small>Demo only. Users never see this.</small></h2>
     <svg id="sky" viewBox="0 0 400 350"></svg>
-    <div class="legend"><b>Green thread</b>: something only those two share. Grey: shared by more, so ignored. Click a person.</div>
+    <div class="legend"><b>Green</b>: only those two share it. Grey: others do too. Click a person.</div>
   </div>
   <div class="panel share">
     <h2 id="srcTitle">What you share with your agent</h2>
     <div id="sources"></div>
   </div>
   <div class="panel boxes">
-    <h2>Sealed on Modal</h2>
+    <h2>Runs on Modal</h2>
     <div id="boxes"></div>
   </div>
 </aside>
@@ -321,7 +338,7 @@ const ref = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.ch
 /* ask one mock restaurant for a start time between lo and hi */
 function askTable(t, lo, hi, left, when, checks, late) {
   const q = `${t.name}, table for two ${when}`;
-  if (t.price > left) { checks.push({ask: q, answer: `£${t.price} a head, over the cap`, ok: false}); return null; }
+  if (t.price > left) { checks.push({ask: q, answer: `£${t.price} a head, over budget`, ok: false}); return null; }
   const fits = t.slots.filter(s => s >= lo && s <= hi);
   if (!fits.length) { checks.push({ask: q, answer: "No table at that time", ok: false}); return null; }
   const at = late ? Math.max(...fits) : Math.min(...fits);
@@ -361,11 +378,11 @@ function makePlan(a, b) {
   const dinner = {what: held.t.what, where: held.t.name, at: held.at, dur: held.t.dur, price: held.t.price};
   const total = scene.price + held.t.price;
   const talk = [
-    {from: "a", text: `${a} can do ${listing(oa)}. Cap is £${oa.cap} a head. I will not say why.`},
-    {from: "b", text: `${b} can do ${listing(ob)}. Cap is £${ob.cap} a head. Same here, no reasons.`},
-    {from: "a", text: `The overlap is ${say_(win)}. We plan to £${cap}, the lower cap. They both care about ${scene.act}, so I will start there.`},
-    {from: "b", text: `That leaves £${left} a head for dinner, any time from ${clock(lo)}. Asking around.`},
-    {from: "a", text: `${held.t.name} has ${clock(held.at)}. £${total} each in total. I am holding both. Neither of us can book until both people say yes.`}
+    {from: "a", text: `${a} can do ${listing(oa)}. Budget is £${oa.cap} each.`},
+    {from: "b", text: `${b} can do ${listing(ob)}. Budget is £${ob.cap} each.`},
+    {from: "a", text: `The overlap is ${say_(win)}. We use the lower budget, £${cap}. I suggest ${scene.act}.`},
+    {from: "b", text: `That leaves £${left} a head for dinner, any time from ${clock(lo)}. I will ask restaurants.`},
+    {from: "a", text: `${held.t.name} has ${clock(held.at)}. £${total} each in total. Both are on hold until both people say yes.`}
   ];
 
   // the plan breaks: the activity moves to dinnertime, so the agents repair it
@@ -387,18 +404,18 @@ function makePlan(a, b) {
   const moved = {...ticket, at: s2}, dinner2 = {what: fix.t.what, where: fix.t.name, at: fix.at, dur: fix.t.dur, price: fix.t.price};
   const talk2 = [
     {from: "b", text: `The new time lands on the ${clock(held.at)} table. ${short(win.day)} still works for both, so the tickets stay and dinner has to move.`},
-    {from: "a", text: `I will ask for dinner after it first, then before it. Still £${left} a head at most.${over ? ` ${over.name} was over the cap, so I am not asking them again.` : ""}`},
-    {from: "b", text: `${fix.t.name} can do ${clock(fix.at)}, ${side} the ${side === "after" ? "end" : "start"}. £${total2} each. I am holding it next to the old table and moving nothing until both people agree.`}
+    {from: "a", text: `I will ask for dinner after it first, then before it. Still £${left} a head at most.${over ? ` ${over.name} was over budget, so I am not asking them again.` : ""}`},
+    {from: "b", text: `${fix.t.name} can do ${clock(fix.at)}, ${side} the ${side === "after" ? "end" : "start"}. £${total2} each. On hold until both people agree.`}
   ];
   const inOrder = list => list.sort((x, y) => x.at - y.at).map(row);
   return {day, win, cap, low, crossed: {[a]: oa, [b]: ob}, talk, checks, plan: inOrder([ticket, dinner]), total_each: total, act: scene.what,
-    change: {event: `${scene.cause} ${scene.what} moves from ${clock(start)} to ${clock(s2)}, right on top of dinner.`,
+    change: {event: `${scene.cause} ${scene.what} moves from ${clock(start)} to ${clock(s2)}, which clashes with dinner.`,
       talk: talk2, checks: c2, plan: inOrder([moved, dinner2]), total_each: total2, dropped: row(dinner), kept: row(ticket)}};
 }
 
 /* ---------- page ---------- */
 function defaults() { people.forEach(p => share[p.name] = {...p.share}); }
-function pick(name) { defaults(); current = name; drawSources(); run(); }
+function pick(name) { if (view !== "find") view = "meet"; defaults(); current = name; drawSources(); run(); }
 function flip(src, on) { share[current][src] = on; drawSources(); run(); }
 function key() {
   const me = people.find(p => p.name === current);
@@ -410,8 +427,8 @@ function run() {
   out = null; st = {a: null, b: null, sent: false, stage: 0, plan: null, bookA: false, bookB: false, okA: false, okB: false, seenA: 0, seenB: 0, fresh: "", run: Math.random().toString(36).slice(2, 10)};
   const state = DATA.states[key()];
   edges = state ? state.graph : [];
-  drawSky();
-  $("stage").innerHTML = `<div class="panel thinking" role="status">${esc(current)}'s agent is comparing fingerprints with ${people.length - 1} other agents...</div>`;
+  drawSky(); caption();
+  $("stage").innerHTML = `<div class="panel thinking" role="status">${esc(current)}'s agent is comparing codes with ${people.length - 1} other agents...</div>`;
   setTimeout(() => {
     if (mine !== ticket) return;
     if (!state) {
@@ -460,34 +477,39 @@ function phone(side, sub, bubbles, acts, empty) {
 }
 const soul = (html, cls = "") => ({html, cls});
 const mine = html => ({html, cls: "me"});
+const REASON = {"Paper Lanterns Club": "You both like a small band called Paper Lanterns Club.", "Beginner bouldering": "You both save beginner bouldering videos. Neither of you has tried it.",
+  "Middlemarch, last sentence": "You both highlighted the last sentence of Middlemarch.", "Weekly trading P&L charts with the same shape": "Your weekly trading charts have nearly the same shape."};
+const bond = () => { const c = out && out.agent_saw.find(x => x.name === out.introduce), e = c && c.evidence.find(x => x.only_these_two); return e ? REASON[e.what] || "You both like " + e.what + "." : ""; };
 
 function drawStage() {
   const o = out, me = current, who = o.introduce, rev = revealed();
   const guard = (o.guard || []).map(g => `<div class="alert">${esc(g)}</div>`).join("");
   let h = "";
 
+  const part = {};
   // 1. blind handshake
   if (o.handshake) {
     const k = o.handshake;
-    h += `<div class="panel shake"><h2>Blind handshake</h2><p>${esc(me)}'s agent sent <b>${k.a_sent}</b> fingerprints, ${rev ? esc(who) + "'s" : "another"} agent sent <b>${k.b_sent}</b>.
-      <b>${k.matched}</b> matched. <b>${k.never_revealed}</b> were never turned back into words for anyone.</p>
+    h += `<div class="panel shake"><h2>How the match was found</h2><p>${esc(me)}'s agent sent <b>${k.a_sent}</b> codes. ${rev ? esc(who) + "'s" : "Another person's"} agent sent <b>${k.b_sent}</b>.
+      <b>${k.matched}</b> matched. The other <b>${k.never_revealed}</b> stay private.</p>
       <div class="fps">${k.prints.map(p => `<span class="fp ${p.matched ? "hit" : ""}">${p.from === "a" ? "&rarr;" : "&larr;"} ${esc(p.fp)}</span>`).join("")}</div></div>`;
   } else {
-    h += `<div class="panel shake"><h2>Blind handshake</h2><p>${esc(me)}'s agent compared fingerprints with ${o.compared_with} other agents. Nothing matched that only two people hold.</p></div>`;
+    h += `<div class="panel shake"><h2>How the match was found</h2><p>${esc(me)}'s agent compared codes with ${o.compared_with} other agents. There was nothing that only two people share.</p></div>`;
   }
 
+  part.shake = h; h = "";
   // 2. two phones
   let a = [], aActs = "", b = [], bActs = "", bSub = "someone else's phone, somewhere in London", bEmpty = "";
   if (!who) {
-    a = [soul("<b>No introduction today.</b>"), soul(hide(o.why)), ...(o.passed_over || []).map(p => soul(`<span class="who">${bar(p.name.length)}</span> ${hide(p.reason)}`))];
-    bEmpty = `<div class="empty">Nobody was contacted.<br>A weak reason is worse than none.</div>`;
+    a = [soul("<b>No match today.</b>"), soul(hide(o.why)), ...(o.passed_over || []).map(p => soul(`<span class="who">${bar(p.name.length)}</span> ${hide(p.reason)}`))];
+    bEmpty = `<div class="empty">Nobody was contacted.</div>`;
   } else {
-    const clue = [soul("I have one introduction for you today. I will not say who yet."), soul(esc(o.clue), "clue")];
+    const clue = [soul("I found someone you might want to meet. No names yet."), soul(esc(bond()) + "<small>Only you two in this group.</small>", "clue")];
     a = [...clue]; b = [...clue];
     const ask = s => `<button class="go" onclick="say('${s}', true)">I'm in</button><button class="go alt" onclick="say('${s}', false)">Not today</button>`;
-    const no = soul("Done. Nothing about you was shown to them, and they were never told your name.");
-    const closed = soul("That one has closed. Nothing about you was shown, and no name was shared.");
-    const wait = soul("Waiting. They have the same clue and nothing else.");
+    const no = soul("OK. They will not see your name or anything about you.");
+    const closed = soul("This one did not go ahead. No names were shared.");
+    const wait = soul("Waiting for the other person. They see the same message.");
     const over = st.a === false || st.b === false;
     for (const [side, list] of [["a", a], ["b", b]]) {
       const other = side === "a" ? "b" : "a";
@@ -497,13 +519,13 @@ function drawStage() {
       if (st[side] === true && st[other] === null) list.push(wait);
     }
     if (st.a === null && !over) aActs = ask("a");
-    if (st.b === null && !over) { if (link.joined) b.push(soul("This phone is real now. The answer comes from there.")); else bActs = ask("b"); }
+    if (st.b === null && !over) { if (link.joined) b.push(soul("Answer on the connected phone.")); else bActs = ask("b"); }
     if (rev) {
       bSub = who + "'s agent";
       a.push(soul(`<b>Meet ${esc(who)}.</b> ${esc(o.why)}`));
       b.push(soul(`<b>Meet ${esc(me)}.</b> ${esc(o.why_other || "")}`));
       if (!st.sent) {
-        a.push(soul(`<span class="who">Draft opener, survived the Grinch</span>${esc(o.first_message)}<small>yours to edit or bin</small>`, "draft"));
+        a.push(soul(`<span class="who">Suggested first message</span>${esc(o.first_message)}<small>you can edit this</small>`, "draft"));
         aActs = `<button class="go" onclick="send()">Send to ${esc(who)}</button>`;
       } else {
         a.push(mine(esc(o.first_message) + "<small>delivered</small>"));
@@ -512,25 +534,74 @@ function drawStage() {
     }
   }
   h += `<div class="panel duo"><h2>Two phones</h2>${guard}<div class="phones">${phone("A", me + "'s agent", a, aActs)}
-    <div class="sprig ${rev ? "on" : ""}" ${rev ? "" : 'aria-hidden="true"'}>${SPRIG}<span>both under the mistletoe</span></div>
+    <div class="sprig ${rev ? "on" : ""}" ${rev ? "" : 'aria-hidden="true"'}>${SPRIG}<span>both said yes</span></div>
     ${phone("B", link.joined && who ? (rev ? who + "'s real phone, connected" : "a real phone, connected") : bSub, b, bActs, bEmpty)}</div>${who ? linkPanel() : ""}</div>`;
 
+  part.duo = h; h = "";
   // 3. grinch test, only after the reveal so it cannot give the name away
   if (rev && o.grinch.length) {
-    h += `<div class="panel grinch"><h2>The Grinch test</h2><p>A second agent tried to reuse that opener on everyone else in the pool. It failed on ${o.grinch.filter(v => !v.lands).length} of ${o.grinch.length}, so the message stands.</p><div class="vs">
+    h += `<div class="panel grinch"><h2>Is the message personal?</h2><p>A second agent checked if this message would also suit anyone else. It did not, for ${o.grinch.filter(v => !v.lands).length} of ${o.grinch.length} people.</p><div class="vs">
       ${o.grinch.map(v => `<span class="v ${v.lands ? "bad" : ""}"><b>${esc(v.name)}</b> <small>${esc(v.why)}</small></span>`).join("")}</div></div>`;
   }
 
+  part.grinch = h; h = "";
   // 4. the two agents plan the first meet
   if (rev && st.sent) h += planPanel(me, who);
+  part.plan = h; h = part.shake + part.duo + part.grinch + part.plan;
 
   h += `<details><summary>Demo view: exactly what the matchmaker agent saw (${o.agent_saw.length} candidates, ${o.model_called ? (o.cached ? "reply replayed from this afternoon's run" : "live call") : "no model call needed"})</summary><pre tabindex="0">${esc(JSON.stringify(o.agent_saw, null, 1))}</pre></details>`;
+  if (WIDE.matches) h = wideStage(part, who, rev);
+  document.body.dataset.view = view;
   $("stage").innerHTML = h;
+  placeBoxes(); caption(); fit();
   st.fresh = "";
   tell();
 }
 
 const step = (name, i) => st.fresh === name ? `in" style="animation-delay:${(i * .45).toFixed(2)}s` : "still";
+/* ---------- wide screens: four steps, each fits without scrolling ---------- */
+const WIDE = matchMedia("(min-width: 1200px) and (min-height: 600px)");
+const boxesPanel = document.querySelector(".boxes"), home = boxesPanel.parentNode;
+let view = "find";
+const STEPS = [["find", "Find"], ["meet", "Meet"], ["plan", "Plan"], ["fix", "Change"]];
+const can = v => v === "find" || v === "meet" || (v === "plan" && revealed() && st.sent) || (v === "fix" && st.stage >= 3);
+function go(v) { if (!can(v)) return; view = v; drawStage(); }
+function wideStage(part, who, rev) {
+  if (!can(view)) view = "meet";
+  const next = view === "find" ? `<button class="go" onclick="go('meet')">Next: see the match</button>` : view === "meet" && rev && st.sent && st.stage === 0 ? `<button class="go" onclick="go('plan'); plan()">Next: plan a meetup</button>` : "";
+  const nav = `<nav class="steps" aria-label="Demo steps">${STEPS.map(([v, n]) => `<button ${can(v) ? "" : "disabled"} aria-current="${v === view ? "step" : "false"}" onclick="go('${v}')">${n}</button>`).join("")}<span></span>${next}</nav>`;
+  const body = view === "find" ? `<div class="wfind">${part.shake}<div id="slot"></div></div>`
+    : view === "meet" ? `<div class="wmeet">${part.duo}${part.grinch}</div>` : `<div class="wplan">${part.plan}</div>`;
+  return nav + `<div id="fit">${body}</div>`;
+}
+function placeBoxes() { const slot = $("slot"); if (slot) slot.append(boxesPanel); else if (!WIDE.matches) home.append(boxesPanel); else boxesPanel.remove(); }
+function fit() {
+  const f = $("fit"); if (!f) return;
+  const fits = z => { f.style.zoom = z; return f.getBoundingClientRect().bottom + 12 <= innerHeight; };
+  if (fits(1)) return;
+  let lo = .5, hi = 1;
+  for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+  fits(lo);
+}
+function caption() {
+  const o = out, me = current, who = o && o.introduce, rev = revealed(), p = st.plan;
+  let t;
+  if (!o) t = "Looking for a match for " + me + ".";
+  else if (WIDE.matches && view === "find") t = "Eight people. A green line joins two who share something nobody else here does.";
+  else if (!who) t = me + " has no match. Nothing is shared with just one person.";
+  else if (st.a === false || st.b === false) t = "One person said no. No names were shared.";
+  else if (!rev) t = st.a || st.b ? "One yes. Names stay hidden until the other person agrees." : "Both people get the same message. Neither sees a name yet.";
+  else if (!st.sent) t = `Both said yes. ${me} and ${who} can now see each other's names.`;
+  else if (st.stage === 0 || (WIDE.matches && view === "meet")) t = "The first message only makes sense for these two. A second agent checked.";
+  else if (!p) t = "Their agents are finding a time, a place and a price.";
+  else if (st.stage === 1) t = `The agents found a plan for £${p.total_each} each. Both people must approve it.`;
+  else if (st.stage === 2 || (WIDE.matches && view === "plan")) t = "Both approved. It is booked and in both calendars.";
+  else if (st.stage === 3) t = "The event time changed. The agents found a new table. Both must agree.";
+  else t = "Both agreed. The booking and both calendars are updated.";
+  $("caption").textContent = t;
+}
+addEventListener("resize", () => { if (out) drawStage(); });
+
 function talk(list, a, b, name) {
   return `<div class="talk">${list.map((t, i) => `<div class="t ${t.from === "b" ? "b2" : ""} ${step(name, i)}"><span class="who">${esc(t.from === "a" ? a : b)}'s agent</span>${esc(t.text)}</div>`).join("")}</div>`;
 }
@@ -544,10 +615,10 @@ function bookings(list, booked) {
 function diaries(p, me, who) {
   return `<div class="diaries">${[me, who].map((n, i) => `<div class="diary ${i ? "b" : ""}"><h3>${esc(n)}'s agent</h3><dl>
     <div class="priv"><dt>Diary and reasons</dt><dd>${bar(14)}</dd></div><div class="priv"><dt>Bank balance</dt><dd>${bar(7)}</dd></div>
-    <div class="pub"><dt>Free</dt><dd>${p.crossed[n].windows.map(say_).join("<br>")}</dd></div><div class="pub"><dt>Cap a head</dt><dd>&pound;${p.crossed[n].cap}</dd></div></dl></div>`).join("")}</div>`;
+    <div class="pub"><dt>Free</dt><dd>${p.crossed[n].windows.map(say_).join("<br>")}</dd></div><div class="pub"><dt>Budget each</dt><dd>&pound;${p.crossed[n].cap}</dd></div></dl></div>`).join("")}</div>`;
 }
-function calendars(p, me, who) {
-  const c = p.change, s = st.stage, items = [];
+function calendars(p, me, who, s = st.stage) {
+  const c = p.change, items = [];
   if (s < 4) p.plan.forEach(x => items.push({...x, cls: s === 1 ? "held" : "booked", tag: s === 1 ? "held" : "booked"}));
   if (s === 3) { items.length = 0; items.push({...c.dropped, cls: "booked", tag: "booked, clashes"}); c.plan.forEach(x => items.push({...x, cls: "held", tag: "held"})); }
   if (s === 4) { items.push({...c.dropped, cls: "gone", tag: "released"}); c.plan.forEach(x => items.push({...x, cls: "booked", tag: "booked"})); }
@@ -559,24 +630,36 @@ function calendars(p, me, who) {
 }
 const waiting = (x, y, me, who, rest) => x === y ? "" : `<p class="wait">${esc(x ? me : who)} said yes. Waiting for ${esc(x ? who : me)}. ${rest}</p>`;
 
+function planWide(me, who) {
+  const p = st.plan, fix = view === "fix", c = p.change, s = st.stage, done = fix ? s === 4 : s >= 2, q = fix ? c : p;
+  const yes = fix ? ["okA", "okB", "agree"] : ["bookA", "bookB", "approve"];
+  const left = (fix ? `<div class="alert">${esc(c.event)}</div>` : diaries(p, me, who)) + talk(q.talk, me, who, fix ? "fix" : "plan");
+  let right = checks(q.checks, fix ? "fix" : "plan", q.talk.length) + bookings(q.plan, done);
+  if (done) right += `<p class="done">${fix ? "Changed. The old table is cancelled." : "Booked. Both calendars are updated."}</p>`;
+  else right += `<p class="total"><b>&pound;${q.total_each} each</b>, within the &pound;${p.cap} budget.</p><div class="row">${[me, who].map((n, i) => `<button class="go wide" ${st[yes[i]] || (i && link.joined) ? "disabled" : ""} onclick="book('${yes[i]}')">${esc(n)}: ${i && link.joined && !st[yes[i]] ? "on their phone" : yes[2]}</button>`).join("")}</div>`;
+  let cal = calendars(p, me, who, fix ? s : Math.min(s, 2));
+  if (!fix && s >= 2) cal += `<div class="row">${s === 2 ? `<button class="go wide" onclick="breakPlan()">Change the event time</button>` : `<button class="go" onclick="go('fix')">See the change</button>`}</div>`;
+  return `<div class="panel planner" id="planner"><h2>${fix ? "The event time changed" : "Planning the first meetup"}, ${esc(p.day)}</h2><div class="cols"><div>${left}</div><div>${right}</div><div>${cal}</div></div><p class="mock">Mock venues, diaries and bookings. The planner is code running in this page.</p></div>`;
+}
 function planPanel(me, who) {
   const p = st.plan;
-  let h = `<div class="panel planner" id="planner"><h2>Now the two agents plan it</h2>`;
+  if (WIDE.matches && p && !p.error) return planWide(me, who);
+  let h = `<div class="panel planner" id="planner"><h2>Planning the first meetup</h2>`;
   const mock = `<p class="mock">Mock venues, mock diaries, mock bookings. The planner is code running in this page, and nothing real is booked.</p></div>`;
-  if (st.stage === 0) return h + `<div class="row"><button class="go wide" onclick="plan()">Let the agents plan the first meet</button></div>` + mock;
+  if (st.stage === 0) return h + `<div class="row"><button class="go wide" onclick="plan()">Plan a meetup</button></div>` + mock;
   if (!p) return h + `<div class="thinking" role="status">Agents are talking...</div>` + mock;
   if (p.error) return h + `<div class="alert">${esc(p.error)}</div>` + mock;
-  h += `<p>${esc(p.day)}. Each agent shares only a window and a cap, never the diary or the bank balance.</p>` + diaries(p, me, who) + talk(p.talk, me, who, "plan") + checks(p.checks, "plan", p.talk.length);
+  h += `<p>${esc(p.day)}. The agents share free time and a budget. Nothing else.</p>` + diaries(p, me, who) + talk(p.talk, me, who, "plan") + checks(p.checks, "plan", p.talk.length);
   if (st.stage === 1) {
-    h += bookings(p.plan, false) + `<p class="total"><b>&pound;${p.total_each} each</b>, inside the lower cap of &pound;${p.cap}. Held for ten minutes. Nothing is booked until both people say yes.</p>
+    h += bookings(p.plan, false) + `<p class="total"><b>&pound;${p.total_each} each</b>, within the lower budget of &pound;${p.cap}. On hold. Nothing is booked until both say yes.</p>
       <div class="row"><button class="go wide" ${st.bookA ? "disabled" : ""} onclick="book('bookA')">${esc(me)}: book it</button><button class="go wide" ${st.bookB || link.joined ? "disabled" : ""} onclick="book('bookB')">${esc(who)}: ${link.joined && !st.bookB ? "on their phone" : "book it"}</button></div>` + waiting(st.bookA, st.bookB, me, who, "Nothing is booked.") + calendars(p, me, who);
   }
   if (st.stage >= 2) h += bookings(p.plan, true) + `<p class="done">Booked. Confirmations sent to both, both calendars updated.</p>`;
-  if (st.stage === 2) h += calendars(p, me, who) + `<div class="row"><button class="go wide" onclick="breakPlan()">Then the plan breaks</button></div>`;
+  if (st.stage === 2) h += calendars(p, me, who) + `<div class="row"><button class="go wide" onclick="breakPlan()">Change the event time</button></div>`;
   if (st.stage >= 3) {
     const c = p.change;
     h += `<div class="alert" id="broke">${esc(c.event)}</div>` + talk(c.talk, me, who, "fix") + checks(c.checks, "fix", c.talk.length);
-    if (st.stage === 3) h += bookings(c.plan, false) + `<p class="total"><b>&pound;${c.total_each} each</b>, still inside &pound;${p.cap}. The agents will not move anything until both people agree.</p>
+    if (st.stage === 3) h += bookings(c.plan, false) + `<p class="total"><b>&pound;${c.total_each} each</b>, still inside &pound;${p.cap}. Nothing changes until both people agree.</p>
       <div class="row"><button class="go wide" ${st.okA ? "disabled" : ""} onclick="book('okA')">${esc(me)}: fine by me</button><button class="go wide" ${st.okB || link.joined ? "disabled" : ""} onclick="book('okB')">${esc(who)}: ${link.joined && !st.okB ? "on their phone" : "fine by me"}</button></div>` + waiting(st.okA, st.okB, me, who, "The old table stays booked.");
     if (st.stage === 4) h += bookings(c.plan, true) + `<p class="done">Rebooked. Old table released, new confirmations sent, both calendars updated.</p>`;
     h += calendars(p, me, who);
@@ -586,15 +669,15 @@ function planPanel(me, who) {
 }
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const show = id => { const el = $(id); if (el) el.scrollIntoView({behavior: still.matches ? "auto" : "smooth", block: "start"}); };
+const show = id => { const el = $(id); if (el && !WIDE.matches) el.scrollIntoView({behavior: still.matches ? "auto" : "smooth", block: "start"}); };
 function say(side, yes) { st[side] = yes; drawSky(); drawStage(); }
 function send() { st.sent = true; drawStage(); }
 function plan() {
-  st.stage = 1; drawStage(); show("planner");
+  view = "plan"; st.stage = 1; drawStage(); show("planner");
   const t = ticket;
   setTimeout(() => { if (t !== ticket) return; st.plan = makePlan(current, out.introduce); st.fresh = "plan"; drawStage(); }, 500);
 }
-function breakPlan() { st.stage = 3; st.fresh = "fix"; drawStage(); show("broke"); }
+function breakPlan() { view = "fix"; st.stage = 3; st.fresh = "fix"; drawStage(); show("broke"); }
 function book(k) {
   st[k] = true;
   if (st.stage === 1 && st.bookA && st.bookB) st.stage = 2;
@@ -607,9 +690,9 @@ function book(k) {
 const MODAL = "https://getmeelon-hackathon--mistletoe.us-east.modal.run";
 const ONLINE = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /\.(modal\.run|github\.io)$/.test(location.hostname);
 function boxesView(run, live) {
-  $("boxes").innerHTML = `<p>One sealed container per person. Their data goes in. Only fingerprints come out.</p><div class="grid">${run.boxes.map((b, i) =>
-    `<div class="box in" style="animation-delay:${i * .08}s"><b>${esc(b.name)}</b><span>${esc(b.items)} items in, 0 out</span><code>${esc((b.sample || [])[0] || "shape")}</code><small>${esc(String(b.container).slice(0, 3) + "..." + String(b.container).slice(-6))}</small></div>`).join("")}</div>
-    <p class="back"><b>${esc(run.containers)}</b> containers, <b>${esc(run.gold.length)}</b> pairs holding something only those two share. ${live ? "Ran just now" : "Recorded run"}, ${esc(run.ran_at)} GMT, ${esc(run.seconds)} seconds.</p>
+  boxesPanel.querySelector("#boxes").innerHTML = `<p>Each person's data is checked in its own separate container. Only codes come out.</p><div class="grid">${run.boxes.map((b, i) =>
+    `<div class="box in" style="animation-delay:${i * .08}s"><b>${esc(b.name)}</b><span>${esc(b.items)} items checked</span><code>${esc((b.sample || [])[0] || "shape")}</code><small>${esc(String(b.container).slice(0, 3) + "..." + String(b.container).slice(-6))}</small></div>`).join("")}</div>
+    <p class="back"><b>${esc(run.containers)}</b> containers, <b>${esc(run.gold.length)}</b> matches found. ${live ? "Ran just now" : "Recorded run"}, ${esc(run.ran_at)} GMT, ${esc(run.seconds)} seconds.</p>
     ${ONLINE ? `<button class="go" onclick="runBoxes(this)">Run it on Modal now</button>` : `<small>Recorded from a real Modal run. The offline page makes no calls.</small>`}`;
 }
 async function runBoxes(btn) {
@@ -617,15 +700,15 @@ async function runBoxes(btn) {
   try {
     const run = await (await fetch(MODAL + "/api/boxes", {method: "POST"})).json();
     if (!run.boxes) throw 0;
-    boxesView(run, true);
+    boxesView(run, true); fit();
   } catch (e) { btn.disabled = false; btn.textContent = "Modal did not answer. Try again"; }
 }
 function linkPanel() {
   if (!ONLINE) return "";
-  if (!link.code) return revealed() ? "" : `<div class="row mid"><button class="go alt" onclick="openLink()">Make the second phone real</button></div>`;
+  if (!link.code) return revealed() ? "" : `<div class="row mid"><button class="go alt" onclick="openLink()">Connect a real phone</button></div>`;
   if (link.joined || revealed()) return "";
-  const url = MODAL + "/r/" + link.code, text = encodeURIComponent("Your agent has one introduction for you today. " + url);
-  return `<div class="qr"><img src="${MODAL}/qr.svg?c=${link.code}" alt="QR code for the second phone" width="190" height="190"><div><h3>Scan it. That phone becomes theirs.</h3><p>No app, no sign up. The reveal waits for a tap on both devices.</p>
+  const url = MODAL + "/r/" + link.code, text = encodeURIComponent("Try the Mistletoe demo: " + url);
+  return `<div class="qr"><img src="${MODAL}/qr.svg?c=${link.code}" alt="QR code for the second phone" width="190" height="190"><div><h3>Scan to be the other person</h3><p>Opens in your phone's browser. No app needed.</p>
     <div class="row"><a class="go alt" href="sms:?&body=${text}">Text it</a><a class="go alt" href="https://wa.me/?text=${text}" target="_blank" rel="noopener">WhatsApp it</a></div><code>${esc(url)}</code></div></div>`;
 }
 function openLink() {
@@ -638,7 +721,7 @@ function tell() {
   if (!link.code || !out) return;
   const rev = revealed(), p = st.plan && !st.plan.error ? st.plan : null;
   const brief = x => ({lines: x.plan.map(r => `${r.time}, ${r.what}, ${r.where}`), total: x.total_each});
-  const msg = {run: st.run, clue: out.introduce ? out.clue : "", over: st.a === false || st.b === false, rev, stage: st.stage};
+  const msg = {run: st.run, clue: out.introduce ? bond() : "", over: st.a === false || st.b === false, rev, stage: st.stage};
   if (rev) Object.assign(msg, {you: out.introduce, them: current, why: out.why_other, msg: st.sent ? out.first_message : ""});
   if (rev && p) { msg.plan = {day: p.day, ...brief(p)}; if (st.stage >= 3) msg.change = {event: p.change.event, day: p.day, ...brief(p.change)}; }
   const body = JSON.stringify(msg);

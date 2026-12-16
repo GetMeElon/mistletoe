@@ -12,7 +12,7 @@ main{padding:40px 48px;display:flex;flex-direction:column;gap:22px;min-width:0}h
 footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center}button{font:800 26px Bricolage,system-ui;padding:20px 44px;border-radius:99px;border:2px solid var(--g);background:var(--g);color:#fff;box-shadow:0 6px 0 var(--ink);cursor:pointer}button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}button:disabled{opacity:.5}button.s{font-size:16px;padding:12px 20px;background:none;color:var(--ink);border-color:var(--ink);box-shadow:none}:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
 @media(max-width:900px){body{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
-<aside><h1>Mistletoe Live</h1><img id="qr" alt="QR code to join the room"><ol><li>Scan the code</li><li>Enter your name</li><li>Paste a Spotify playlist link</li></ol><code id="url"></code></aside>
+<aside><h1>Mistletoe Live</h1><img id="qr" alt="QR code to join the room"><ol><li>Scan the code</li><li>Enter your name</li><li>Paste a Spotify playlist link, or type your top 5 artists</li></ol><code id="url"></code></aside>
 <main><h2 id="h" aria-live="polite">Find someone here who likes the same music</h2><svg id="sky" role="img" aria-label="People in the room"></svg><div id="pairs"></div>
 <footer><button id="go" onclick="go()">Go live</button><button class="s" onclick="wipe(this)">Delete everything</button><button class="s" id="tg" hidden onclick="post('/guest').then(look)">Add test guest</button><span id="note"></span></footer></main>
 <script>

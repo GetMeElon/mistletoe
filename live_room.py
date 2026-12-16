@@ -1,7 +1,7 @@
 """Mistletoe Live. One QR code, two fields, one button.
 
-People give a name and a public Spotify playlist link. The app reads the song
-list, then pairs people on a song or artist that exactly two people in the room
+People give a name and a public Spotify link, or type a few artists. The app reads
+the song list, then pairs people on a song or artist that exactly two people in the room
 have. Names show only when both people say yes. Rooms are deleted after 4 hours.
 
     modal deploy live_room.py
@@ -31,7 +31,7 @@ KEEP = 4 * 3600  # seconds, then the room is gone
 CODE, PID = re.compile(r"^[A-Z0-9]{4}$"), re.compile(r"^[a-f0-9]{32}$")
 
 
-LINK = re.compile(r"(playlist|album|artist)[/:]([A-Za-z0-9]{22})")
+LINK = re.compile(r"(playlist|album|artist|track)[/:]([A-Za-z0-9]{22})")
 
 
 def fetch(url):
@@ -46,30 +46,46 @@ def norm(text):
     return "".join(c for c in text if c.isalnum())
 
 
+def artist(name):
+    return "a:" + norm(re.sub(r"^the\s+", "", name.strip(), flags=re.I))
+
+
+PRIVATE = "This playlist is private. In Spotify, tap the three dots on the playlist, then Make public. Or type your top 5 artists here instead."
+
+
 def read_playlist(link):
-    """Public playlist link in, song and artist keys out."""
+    """A public Spotify link or a typed list of artists in, song and artist keys out."""
     link = link.strip()
+    if not re.search(r"https?:|spotify[.:]", link, re.I):
+        names = [n.strip()[:50] for n in re.split(r"[,;\n]+", link)]
+        items = {artist(n): [n] for n in names if norm(n)}
+        if not items:
+            raise ValueError("Paste a Spotify link, or type your top 5 artists.")
+        return "", len(items), items
     found = re.search(r"https?://\S+", link)
     link = found.group(0) if found else link
     if "collection" in link:
-        raise ValueError("Liked Songs has no share link. Use any other playlist.")
+        raise ValueError("Liked Songs cannot be shared. Use another playlist, or type your top 5 artists.")
     hit = LINK.search(link)
     if not hit and urlparse(link).hostname in ("spotify.link", "spotify.app.link"):
         hit = LINK.search(fetch(link))
     if not hit:
-        raise ValueError("That is not a Spotify playlist link.")
+        raise ValueError("We cannot read that link. Try another one, or type your top 5 artists.")
     page = fetch("https://open.spotify.com/embed/%s/%s" % hit.groups())
     data = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
     entity = (json.loads(data.group(1))["props"]["pageProps"].get("state") or {}).get("data", {}).get("entity") if data else None
-    items = {}
-    for t in (entity or {}).get("trackList") or []:
+    items, entity = {}, entity or {}
+    tracks = entity.get("trackList") or []
+    if hit.group(1) == "track" and entity:
+        tracks = [{"title": entity.get("name"), "subtitle": ", ".join(a.get("name", "") for a in entity.get("artists") or [])}]
+    for t in tracks:
         title, artists = t.get("title") or "", [a.strip() for a in (t.get("subtitle") or "").replace("\u00a0", " ").split(", ") if a.strip()]
         if title and artists and norm(title):
             items["s:" + norm(title) + "|" + norm(artists[0])] = [title[:70], artists[0][:50]]
             for a in artists:
-                items.setdefault("a:" + norm(a), [a[:50]])
+                items.setdefault(artist(a), [a[:50]])
     if not items:
-        raise ValueError("We could not open that playlist. Check that it is public.")
+        raise ValueError(PRIVATE if hit.group(1) == "playlist" else "We could not open that link. Type your top 5 artists instead.")
     return str(entity.get("name") or "your playlist")[:60], sum(k[0] == "s" for k in items), items
 
 
@@ -158,7 +174,7 @@ def web():
             if path == "/guest":  # rehearsal only: a pretend person who shares songs with the first real one
                 first = next(iter(people.values()), None)
                 if first:
-                    people[secrets.token_hex(16)] = {"name": "Test guest", "playlist": "", "songs": 3, "test": True, "items": dict([i for i in first["items"].items() if i[0][0] == "s"][:3])}
+                    people[secrets.token_hex(16)] = {"name": "Test guest", "playlist": "", "songs": 3, "test": True, "items": dict([i for i in first["items"].items() ][:3])}
             else:
                 pair_up(room)
             for m in room["pairs"]:  # the pretend person always says yes
@@ -236,7 +252,7 @@ def web():
                     return reply(400, {"error": str(err)})
                 except Exception as err:
                     print("playlist", type(err).__name__)
-                    return reply(400, {"error": "We could not open that playlist. Check that it is public."})
+                    return reply(400, {"error": "Spotify did not answer. Try again, or type your top 5 artists."})
             with lock:
                 code, body = act(path, d)
             return reply(code, body)

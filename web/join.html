@@ -18,11 +18,11 @@ const post = async (p, d = {}) => { const r = await fetch(p, {method: "POST", bo
 let last = ""; const draw = h => { if (h !== last) { last = h; $("m").innerHTML = h; } };
 const why = w => w.length > 1 ? `You both have "${esc(w[0])}" by ${esc(w[1])}. Nobody else here does.` : `You both listen to ${esc(w[0])}. Nobody else here does.`;
 function form() {
-  draw(`<h1>Find your music match</h1><form onsubmit="event.preventDefault(); join()"><label for="n">Name</label><input id="n" maxlength="24" autocomplete="given-name"><label for="w">Spotify playlist link</label><input id="w" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="open.spotify.com/playlist/...">
-  <p class="err" id="e" role="alert"></p><button id="go">Join</button></form><p style="margin-top:22px">In Spotify, open any playlist, tap Share, then Copy link.</p>`);
+  draw(`<h1>Find your music match</h1><form onsubmit="event.preventDefault(); join()"><label for="n">Name</label><input id="n" maxlength="24" autocomplete="given-name"><label for="w">Spotify playlist link, or your top 5 artists</label><textarea id="w" rows="3" autocomplete="off" placeholder="Paste a link, or type artists with commas between them"></textarea>
+  <p class="err" id="e" role="alert"></p><button id="go">Join</button></form><p style="margin-top:22px">To get a link: open a public playlist in Spotify, tap Share, then Copy link.</p>`);
 }
 async function join() {
-  const b = $("go"); b.disabled = true; b.textContent = "Reading your playlist..."; $("e").textContent = "";
+  const b = $("go"); b.disabled = true; b.textContent = "Reading your music..."; $("e").textContent = "";
   try { await post("/join", {name: $("n").value, link: $("w").value}); me.in = true; save(); tick(); }
   catch (e) { $("e").textContent = e.message || "No connection. Try again."; b.disabled = false; b.textContent = "Join"; }
 }
@@ -36,7 +36,7 @@ function show(s) {
   if (p && p.state === "asked") return draw(`<h1>You said yes.</h1><div class="clue">Waiting for the other person to answer.</div>${out}`);
   if (p) return draw(`<h1>This match did not go ahead.</h1><p>You can still be matched in the next round.</p>${out}`);
   if (s.rounds) return draw(`<h1>No match yet.</h1><p>You are still in for the next round. Keep this page open.</p>${out}`);
-  draw(`<h1>You're in, ${esc(s.name)}.</h1><div class="clue">${s.songs} songs read from ${esc(s.playlist)}.</div><p>Matching starts soon. Keep this page open.</p>${out}`);
+  draw(`<h1>You're in, ${esc(s.name)}.</h1><div class="clue">${s.playlist ? `${s.songs} ${s.songs === 1 ? "song" : "songs"} read from ${esc(s.playlist)}.` : `${s.songs} ${s.songs === 1 ? "artist" : "artists"} added.`}</div><p>Matching starts soon. Keep this page open.</p>${out}`);
 }
 async function tick() { if (!me.in) return; if (!document.hidden) try { show(await post("/me")); } catch (e) { if (/room/.test(e.message)) { me.in = false; save(); return draw(`<h1>This room has closed.</h1>`); } } setTimeout(tick, 2000); }
 me.in ? tick() : form();

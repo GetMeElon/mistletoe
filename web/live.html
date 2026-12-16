@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mistletoe Live</title>
+<style>
+:root{color-scheme:light;--ink:#4B0A26;--g:#0A7A52;--b:#FFD0DA}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--b);color:var(--ink);font:500 20px/1.35 ui-rounded,"Avenir Next",system-ui,sans-serif;display:grid;grid-template-columns:minmax(300px,30vw) minmax(0,1fr)}
+aside{background:var(--ink);color:#fff;padding:34px;display:flex;flex-direction:column;gap:18px}aside img{width:100%;border-radius:24px;background:#fff;aspect-ratio:1}aside h1{margin:0;font-size:44px;letter-spacing:-.04em}aside ol{margin:0;padding-left:1.2em;font-size:22px;font-weight:700}aside code{font-size:15px;color:var(--b);overflow-wrap:anywhere}
+main{padding:40px 48px;display:flex;flex-direction:column;gap:22px;min-width:0}h2{margin:0;font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.04em;font-weight:850;max-width:16ch}
+#sky{flex:1;min-height:240px;width:100%}circle{fill:#FFE6EB;stroke:var(--ink);stroke-width:2.5}circle.on{fill:var(--g);stroke:var(--g)}line{stroke:var(--g);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 10;animation:t 1s linear infinite}line.met{stroke-dasharray:none}@keyframes t{to{stroke-dashoffset:-24}}
+#pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}.p{background:#fff;border-radius:22px;padding:18px 22px;font-size:20px;overflow-wrap:anywhere}.p b{display:block;font-size:34px;line-height:1.1;font-weight:850;margin-bottom:6px}.p.met{background:var(--g);color:#fff;animation:pop .6s cubic-bezier(.3,1.5,.5,1) both}@keyframes pop{from{transform:scale(.7);opacity:0}}
+.x{display:inline-block;width:3.2em;height:.9em;background:var(--ink);transform:rotate(-1.5deg);vertical-align:-.06em;border-radius:3px}
+footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center}button{font:800 26px system-ui;padding:20px 44px;border-radius:99px;border:2px solid var(--g);background:var(--g);color:#fff;box-shadow:0 6px 0 var(--ink);cursor:pointer}button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}button:disabled{opacity:.5}button.s{font-size:16px;padding:12px 20px;background:none;color:var(--ink);border-color:var(--ink);box-shadow:none}:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+@media(max-width:900px){body{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<aside><h1>Mistletoe Live</h1><img id="qr" alt="QR code to join the room"><ol><li>Scan</li><li>First name</li><li>Paste your Wrapped</li></ol><code id="url"></code></aside>
+<main><h2 id="h" aria-live="polite">Who here shares your weirdest song?</h2><svg id="sky" role="img" aria-label="People in the room"></svg><div id="pairs"></div>
+<footer><button id="go" onclick="go()">Go live</button><button class="s" onclick="wipe(this)">Wipe the room</button><span id="note"></span></footer></main>
+<script>
+const $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, x => "&#" + x.charCodeAt(0) + ";");
+const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", rnd = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => abc[x % abc.length]).join("");
+let k; try { k = JSON.parse(localStorage.getItem("room")); } catch (e) {} k = k || {c: rnd(4), key: rnd(24)};
+const post = async (p, d = {}) => { const r = await fetch(p, {method: "POST", body: JSON.stringify({...k, ...d})}); const j = await r.json(); if (!r.ok) throw Error(j.error); return j; };
+let hidden = new Set(), last = "", going = false;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function draw(s) {
+  const key = JSON.stringify(s) + [...hidden] + going + innerWidth + innerHeight; if (key === last) return; last = key;
+  const live = s.pairs.filter(p => p.state !== "closed"), met = s.pairs.filter(p => p.state === "met");
+  $("h").textContent = going ? "Looking for the one thing only two of you share..." : !s.rounds ? (s.n ? `${s.n === 1 ? "1 person is" : s.n + " people are"} in. Who is missing?` : "Who here shares your weirdest song?")
+    : met.length ? `${plural(met.length, "pair")} just said yes.` : live.length ? `${plural(live.length, "pair")} found. Check your phone.` : "No match. We would rather say nobody than fake a reason.";
+  $("go").textContent = s.rounds ? "Go again" : "Go live"; $("go").disabled = going || s.n < 2;
+  const el = $("sky"), W = el.clientWidth, H = el.clientHeight, n = Math.max(s.n, 1), R = Math.max(7, Math.min(22, 260 / Math.sqrt(n) / 2));
+  /* sunflower layout, so any number of people fills the space evenly */
+  const at = i => { const r = Math.sqrt((i + .6) / n), a = i * 2.39996; return [W / 2 + r * (W / 2 - 34) * Math.cos(a), H / 2 + r * (H / 2 - 30) * Math.sin(a)]; };
+  const on = new Set(live.flatMap(p => [p.a, p.b]));
+  el.innerHTML = live.map(p => { const [x, y] = at(p.a), [u, v] = at(p.b); return `<line class="${p.state}" x1="${x}" y1="${y}" x2="${u}" y2="${v}"/>`; }).join("") + Array.from({length: s.n}, (_, i) => { const [x, y] = at(i); return `<circle class="${on.has(i) ? "on" : ""}" cx="${x}" cy="${y}" r="${R}"/>`; }).join("");
+  const order = s.pairs.map((p, i) => ({...p, i})).filter(p => p.state !== "closed" && !hidden.has(p.i)).sort((a, b) => (b.state === "met") - (a.state === "met")).slice(0, 9);
+  $("pairs").innerHTML = order.map(p => p.state === "met" ? `<div class="p met" title="Click to hide" onclick="hidden.add(${p.i})"><b>${esc(p.names[0])} + ${esc(p.names[1])}</b>The only two people here with ${esc(p.what)}</div>`
+    : `<div class="p"><b><span class="x"></span> + <span class="x"></span></b>${p.yes ? "One yes. Waiting for the other." : "Waiting for two yeses."}</div>`).join("");
+}
+async function look() { try { draw(await post("/screen")); $("note").textContent = ""; } catch (e) { $("note").textContent = e.message || "Reconnecting..."; } }
+async function loop() { await look(); setTimeout(loop, 1500); }
+async function go() { going = true; await look(); await new Promise(r => setTimeout(r, 2200)); try { await post("/go"); } finally { going = false; look(); } }
+async function wipe(b) { if (b.textContent !== "Tap again to delete everything") { b.textContent = "Tap again to delete everything"; return setTimeout(() => b.textContent = "Wipe the room", 4000); } await post("/wipe"); try { localStorage.removeItem("room"); } catch (e) {} location.reload(); }
+(async () => { for (let i = 0; i < 5; i++) try { await post("/open"); break; } catch (e) { k = {c: rnd(4), key: rnd(24)}; } try { localStorage.setItem("room", JSON.stringify(k)); } catch (e) {} $("qr").src = "/qr.svg?c=" + k.c; $("url").textContent = location.host + "/" + k.c; loop(); })();
+</script></body></html>

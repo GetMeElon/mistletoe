@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mistletoe Live</title>
+<style>
+:root{color-scheme:light;--ink:#4B0A26;--g:#0A7A52}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:#FFD0DA;color:var(--ink);font:500 18px/1.4 ui-rounded,system-ui,sans-serif;padding:26px 20px 30px;display:flex;flex-direction:column}
+h1{font-size:40px;line-height:1.02;letter-spacing:-.03em;margin:0 0 12px;font-weight:850}p{margin:0 0 16px}main{flex:1;display:flex;flex-direction:column}
+label{font-weight:750;margin:8px 0 6px;display:block}input,textarea{width:100%;font:500 18px system-ui;color:var(--ink);padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff}textarea{min-height:172px;resize:vertical}
+button{width:100%;font:750 21px system-ui;padding:18px;border-radius:99px;border:2px solid var(--g);background:var(--g);color:#fff;margin-top:14px}button.alt{background:#fff;color:var(--ink);border-color:var(--ink)}button.link{background:none;border:0;color:var(--ink);font-size:15px;text-decoration:underline;padding:12px}
+button:disabled{opacity:.6}small{font-size:14px;display:block;margin-top:12px}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.clue{background:var(--ink);color:#fff;border-radius:26px;padding:26px 22px;font-size:30px;font-weight:800;line-height:1.12;margin-bottom:16px;overflow-wrap:anywhere}.met{background:var(--g)}.err{color:#A80D2E;font-weight:750;min-height:1.4em;margin:10px 0 0}
+</style></head><body><main id="m" aria-live="polite"></main>
+<script>
+const c = location.pathname.slice(1), $ = i => document.getElementById(i), esc = s => String(s ?? "").replace(/[&<>"']/g, x => "&#" + x.charCodeAt(0) + ";");
+const post = async (p, d = {}) => { const r = await fetch(p, {method: "POST", body: JSON.stringify({c, id: me.id, ...d})}); const j = await r.json(); if (!r.ok) throw Error(j.error); return j; };
+let me; try { me = JSON.parse(sessionStorage.getItem("m" + c)); } catch (e) {}
+me = me || {id: [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""), name: "", words: {}, in: false};
+const save = () => { try { sessionStorage.setItem("m" + c, JSON.stringify(me)); } catch (e) {} };
+/* headings and numbers that come along when people paste a Wrapped */
+const SKIP = /^(my )?(top|minutes|listened|spotify|wrapped|genre|20\d\d|your|artists?|songs?|albums?|podcasts?|total|www|https?)\b/i;
+const tidy = t => [...new Map(t.split(/[\n,;•]+/).map(x => x.replace(/^\s*[#\d.):]+\s+/, "").trim()).filter(x => x.length > 1 && !/^[\d\s.,]+$/.test(x) && !SKIP.test(x))
+  .map(x => [x.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/^the\s+/, "").replace(/[^\p{L}\p{N}]/gu, ""), x.slice(0, 60)])).entries()].filter(x => x[0]).slice(0, 25);
+const print = async (salt, k) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + "|" + k)))].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
+let last = "";
+const draw = h => { if (h !== last) { last = h; $("m").innerHTML = h; } };
+function form() {
+  draw(`<h1>Who here shares your weirdest song?</h1><p>One person, or nobody. That is the rule.</p><label for="n">First name</label><input id="n" maxlength="24" autocomplete="given-name"><label for="w">Paste your Spotify Wrapped</label><textarea id="w" placeholder="Top artists and songs, one per line. The odder the better."></textarea>
+  <p class="err" id="e" role="alert"></p><button id="go" onclick="join()">Put me in</button><small>Your music stays on this phone. We only send scrambled fingerprints until you say yes. If you and your match both say yes, your first names and the thing you share go on the big screen. Everything is wiped tonight.</small>`);
+}
+async function join() {
+  const name = $("n").value.trim(), words = tidy($("w").value);
+  if (!name) return $("e").textContent = "Add your first name.";
+  if (!words.length) return $("e").textContent = "Add at least one artist or song.";
+  $("go").disabled = true;
+  try {
+    const {salt} = await post("/salt"); me.name = name; me.words = {};
+    for (const [k, w] of words) me.words[await print(salt, k)] = w;
+    await post("/join", {prints: Object.keys(me.words)}); me.in = true; save(); tick();
+  } catch (e) { $("e").textContent = e.message; $("go").disabled = false; }
+}
+async function say(yes) { document.querySelectorAll("button").forEach(b => b.disabled = true); try { show(await post("/say", yes ? {yes, name: me.name, what: me.words[me.fp]} : {yes: false})); } catch (e) { last = ""; } }
+async function leave() { try { await post("/leave"); } catch (e) {} me.in = false; me.words = {}; try { sessionStorage.removeItem("m" + c); } catch (e) {} form(); }
+const out = `<button class="link" onclick="leave()">Take me out and delete my entry</button>`;
+function show(s) {
+  const p = s.pair, what = p && esc(me.words[p.fp]); me.fp = p && p.fp;
+  if (p && p.state === "met") return draw(`<h1>Go and find ${esc(p.name)}.</h1><div class="clue met">You two are the only people here with ${what}.</div><p><b>Say this:</b> "So it was you. How did you find ${what}?"</p>${out}`);
+  if (p && p.state === "asked" && !p.said) return draw(`<h1>We found one person.</h1><div class="clue">Only two people in this room have ${what}. You are one of them.</div><p>They see the same thing. Neither of you sees a name unless you both say yes.</p><button onclick="say(true)">I'm in</button><button class="alt" onclick="say(false)">Not today</button>`);
+  if (p && p.state === "asked") return draw(`<h1>You said yes.</h1><div class="clue">Now it is up to them.</div><p>If they say yes too, you both get a name.</p>${out}`);
+  if (p) return draw(`<h1>That one has closed.</h1><p>No names were shared. You are back in for the next round.</p>${out}`);
+  if (s.rounds) return draw(`<h1>No match this time.</h1><div class="clue">Nothing you love is shared with exactly one other person here.</div><p>We would rather say nobody than fake a reason. You are still in for the next round.</p>${out}`);
+  draw(`<h1>You're in, ${esc(me.name)}.</h1><div class="clue">Watch the big screen. Keep this page open.</div><p>${s.n} ${s.n === 1 ? "person" : "people"} in the room so far.</p>${out}`);
+}
+async function tick() { if (!me.in) return; if (!document.hidden) try { show(await post("/me")); } catch (e) { if (/room/.test(e.message)) { me.in = false; return draw(`<h1>This room has closed.</h1><p>Everything in it has been deleted.</p>`); } } setTimeout(tick, 2000); }
+me.in ? tick() : form();
+</script></body></html>

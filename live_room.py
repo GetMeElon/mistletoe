@@ -1,8 +1,8 @@
-"""Mistletoe Live. A room full of people, one QR code, one button.
+"""Mistletoe Live. One QR code, two fields, one button.
 
-Phones turn each line of a Spotify Wrapped into a salted fingerprint before
-anything is sent, so this app stores fingerprints, not music. A name and the
-shared line arrive only with a yes, and are shown only when both people say yes.
+People give a name and a public Spotify playlist link. The app reads the song
+list, then pairs people on a song or artist that exactly two people in the room
+have. Names show only when both people say yes. Rooms are deleted after 4 hours.
 
     modal deploy live_room.py
 """
@@ -13,7 +13,9 @@ import re
 import secrets
 import threading
 import time
-from urllib.parse import parse_qs
+import unicodedata
+import urllib.request
+from urllib.parse import parse_qs, urlparse
 
 import modal
 
@@ -26,32 +28,72 @@ if modal.is_local():
 store = modal.Dict.from_name("mistletoe-live", create_if_missing=True)
 
 KEEP = 4 * 3600  # seconds, then the room is gone
-CODE, PID, FP = re.compile(r"^[A-Z0-9]{4}$"), re.compile(r"^[a-f0-9]{32}$"), re.compile(r"^[a-f0-9]{16}$")
+CODE, PID = re.compile(r"^[A-Z0-9]{4}$"), re.compile(r"^[a-f0-9]{32}$")
+
+
+LINK = re.compile(r"(playlist|album|artist)[/:]([A-Za-z0-9]{22})")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=12) as res:
+        return res.geturl() + "\n" + res.read(3_000_000).decode("utf-8", "replace")
+
+
+def norm(text):
+    text = unicodedata.normalize("NFKD", text.lower())
+    text = re.sub(r"\s*[(\[].*?[)\]]|\s+-\s+.*$", "", text) or text
+    return "".join(c for c in text if c.isalnum())
+
+
+def read_playlist(link):
+    """Public playlist link in, song and artist keys out."""
+    link = link.strip()
+    found = re.search(r"https?://\S+", link)
+    link = found.group(0) if found else link
+    if "collection" in link:
+        raise ValueError("Liked Songs has no share link. Use any other playlist.")
+    hit = LINK.search(link)
+    if not hit and urlparse(link).hostname in ("spotify.link", "spotify.app.link"):
+        hit = LINK.search(fetch(link))
+    if not hit:
+        raise ValueError("That is not a Spotify playlist link.")
+    page = fetch("https://open.spotify.com/embed/%s/%s" % hit.groups())
+    data = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    entity = (json.loads(data.group(1))["props"]["pageProps"].get("state") or {}).get("data", {}).get("entity") if data else None
+    items = {}
+    for t in (entity or {}).get("trackList") or []:
+        title, artists = t.get("title") or "", [a.strip() for a in (t.get("subtitle") or "").replace("\u00a0", " ").split(", ") if a.strip()]
+        if title and artists and norm(title):
+            items["s:" + norm(title) + "|" + norm(artists[0])] = [title[:70], artists[0][:50]]
+            for a in artists:
+                items.setdefault("a:" + norm(a), [a[:50]])
+    if not items:
+        raise ValueError("We could not open that playlist. Check that it is public.")
+    return str(entity.get("name") or "your playlist")[:60], sum(k[0] == "s" for k in items), items
 
 
 def pair_up(room):
-    """Join people on something exactly two people in the room hold. Rarest bond first."""
+    """Join people on something exactly two people in the room have. Most in common first."""
     people, count = room["people"], {}
     for p in people.values():
-        for fp in p["prints"]:
-            count[fp] = count.get(fp, 0) + 1
+        for k in p["items"]:
+            count[k] = count.get(k, 0) + 1
     tried = {frozenset(m["ids"]) for m in room["pairs"]}
     busy = {i for m in room["pairs"] if m["state"] != "closed" for i in m["ids"]}
     free = [i for i in people if i not in busy]
     options = []
     for n, a in enumerate(free):
         for b in free[n + 1:]:
-            only = [fp for fp in people[a]["prints"] if fp in people[b]["prints"] and count[fp] == 2]
+            only = [k for k in people[a]["items"] if count[k] == 2 and k in people[b]["items"]]
             if only and frozenset((a, b)) not in tried:
-                options.append((-len(only), n, a, b, only[0]))
-    made = 0
-    for _, _, a, b, fp in sorted(options):
+                best = sorted(only, key=lambda k: k[0] != "s")[0]  # a song beats an artist
+                options.append((-len(only), n, a, b, people[a]["items"][best]))
+    for _, _, a, b, what in sorted(options, key=lambda o: o[:2]):
         if a not in busy and b not in busy:
             busy |= {a, b}
-            made += 1
-            room["pairs"].append({"ids": [a, b], "fp": fp, "yes": {}, "state": "asked"})
+            room["pairs"].append({"ids": [a, b], "what": what, "yes": [], "state": "asked"})
     room["rounds"] += 1
-    return made
 
 
 @app.function(schedule=modal.Period(hours=1))
@@ -92,7 +134,7 @@ def web():
             if room and room["key"] != key:
                 return 409, {"error": "code in use"}
             if not room:
-                cache[code] = room = {"key": key, "t": time.time(), "salt": secrets.token_hex(8), "people": {}, "pairs": [], "rounds": 0}
+                cache[code] = room = {"key": key, "t": time.time(), "people": {}, "pairs": [], "rounds": 0}
                 store[code] = room
             return 200, {"ok": True}
         if not room:
@@ -103,33 +145,37 @@ def web():
             if not host:
                 return 403, {"error": "not your room"}
             return 200, {"n": len(ids), "rounds": room["rounds"], "pairs": [
-                {"a": ids.index(m["ids"][0]), "b": ids.index(m["ids"][1]), "state": m["state"], "yes": sum(1 for y in m["yes"].values() if y),
-                 **({"names": [m["yes"][i]["name"] for i in m["ids"]], "what": m["yes"][m["ids"][0]]["what"]} if m["state"] == "met" else {})}
+                {"a": ids.index(m["ids"][0]), "b": ids.index(m["ids"][1]), "state": m["state"], "yes": len(m["yes"]),
+                 **({"names": [people[i]["name"] for i in m["ids"]], "what": m["what"]} if m["state"] == "met" else {})}
                 for m in room["pairs"] if all(i in people for i in m["ids"])]}
-        if path in ("/go", "/wipe"):
+        if path in ("/go", "/wipe", "/guest"):
             if not host:
                 return 403, {"error": "not your room"}
             if path == "/wipe":
                 store.pop(code, None)
                 cache.pop(code, None)
                 return 200, {"ok": True}
-            made = pair_up(room)
+            if path == "/guest":  # rehearsal only: a pretend person who shares songs with the first real one
+                first = next(iter(people.values()), None)
+                if first:
+                    people[secrets.token_hex(16)] = {"name": "Test guest", "playlist": "", "songs": 3, "test": True, "items": dict([i for i in first["items"].items() if i[0][0] == "s"][:3])}
+            else:
+                pair_up(room)
+            for m in room["pairs"]:  # the pretend person always says yes
+                for i in m["ids"]:
+                    if m["state"] == "asked" and people.get(i, {}).get("test") and i not in m["yes"]:
+                        m["yes"].append(i)
             store[code] = room
-            return 200, {"made": made}
+            return 200, {"ok": True}
         me = str(d.get("id", ""))
-        if path == "/salt":
-            return 200, {"salt": room["salt"]}
         if not PID.match(me):
             return 400, {"error": "bad id"}
         if path == "/join":
-            prints = [p for p in d.get("prints", []) if isinstance(p, str) and FP.match(p)][:25]
-            if not prints:
-                return 400, {"error": "Add at least one artist or song."}
             if me not in people and len(people) >= 400:
                 return 400, {"error": "The room is full."}
-            people[me] = {"prints": sorted(set(prints))}
+            playlist, songs, items = d["_list"]
+            people[me] = {"name": d["_name"], "playlist": playlist, "songs": songs, "items": items}
             store[code] = room
-            return 200, {"ok": True}
         if me not in people:
             return 404, {"error": "You are not in this room."}
         mine = [m for m in room["pairs"] if me in m["ids"]]
@@ -138,21 +184,21 @@ def web():
             people.pop(me)
             for x in mine:
                 x["state"] = "closed"
-                x["yes"] = {}
+                x["yes"] = []
             store[code] = room
             return 200, {"ok": True}
         if path == "/say" and m and m["state"] == "asked" and me not in m["yes"]:
             if d.get("yes") is True:
-                m["yes"][me] = {"name": str(d.get("name", ""))[:24], "what": str(d.get("what", ""))[:60]}
+                m["yes"].append(me)
                 if len(m["yes"]) == 2:
                     m["state"] = "met"
             else:
-                m["state"], m["yes"] = "closed", {}
+                m["state"], m["yes"] = "closed", []
             store[code] = room
-        out = {"n": len(ids), "rounds": room["rounds"], "pair": None}
+        out = {"n": len(people), "rounds": room["rounds"], "pair": None, **{k: people[me][k] for k in ("name", "playlist", "songs")}} if me in people else {}
         if m:
             other = next(i for i in m["ids"] if i != me)
-            out["pair"] = {"fp": m["fp"], "state": m["state"], "said": me in m["yes"], "name": m["yes"][other]["name"] if m["state"] == "met" else None}
+            out["pair"] = {"what": m["what"], "state": m["state"], "said": me in m["yes"], "name": people[other]["name"] if m["state"] == "met" and other in people else None}
         return 200, out
 
     def wsgi(env, start):
@@ -178,8 +224,21 @@ def web():
             if not 0 < size <= 4000:
                 return reply(400, {"error": "bad request"})
             d = json.loads(env["wsgi.input"].read(size))
+            if not isinstance(d, dict):
+                return reply(400, {"error": "bad request"})
+            if path == "/join":  # read Spotify before taking the lock, so one slow link does not hold up the room
+                d["_name"] = str(d.get("name", "")).strip()[:24]
+                if not d["_name"]:
+                    return reply(400, {"error": "Add your name."})
+                try:
+                    d["_list"] = read_playlist(str(d.get("link", ""))[:500])
+                except ValueError as err:
+                    return reply(400, {"error": str(err)})
+                except Exception as err:
+                    print("playlist", type(err).__name__)
+                    return reply(400, {"error": "We could not open that playlist. Check that it is public."})
             with lock:
-                code, body = act(path, d if isinstance(d, dict) else {})
+                code, body = act(path, d)
             return reply(code, body)
         except Exception as err:
             print("error", type(err).__name__)
